@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aesthetica — Freelance photographer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --sunset:url("images/sunset.jpg");
+  --bg:#f3eadb;
+  --surface:#fbf5ea;
+  --line:#dccbb2;
+  --text:#2e1d15;
+  --muted:#7a6354;
+  --gold:#b5532f;
+  --cream:#f6ecdc;
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+
+/* nav */
+header{position:absolute;inset:0 0 auto;z-index:2;padding-top:env(safe-area-inset-top,0px);color:var(--cream);text-shadow:0 1px 18px rgba(15,6,2,.5)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+.logo{font:400 1.6rem var(--display);text-decoration:none;font-style:italic}
+nav ul{display:flex;gap:1.75rem;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:rgba(246,236,220,.88);font-size:.95rem;font-weight:500}
+nav ul a:hover{color:#fff}
+
+/* hero: a viewfinder frame */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-start;padding:6.5rem 0 3.5rem;background:linear-gradient(180deg,rgba(20,8,3,.5),rgba(20,8,3,0) 55%),var(--sunset) center top/cover no-repeat,#3a1708}
+.hero h1,.hero .tagline,.hero .reading{text-shadow:0 2px 28px rgba(15,6,2,.55)}
+.hero h1,.hero .tagline,.hero .reading{color:var(--cream)}
+.hero .btn{background:var(--cream);color:#2e1d15}
+.hero .btn:hover{background:#fff}
+.hero .btn.ghost{background:none;color:var(--cream);border-color:rgba(246,236,220,.6)}
+.hero .btn.ghost:hover{background:rgba(246,236,220,.15);border-color:var(--cream)}
+.frame{position:relative;padding:clamp(2rem,6vw,5rem) clamp(1.25rem,5vw,4rem)}
+.frame i{position:absolute;width:34px;height:34px;border:2px solid var(--cream);opacity:.85}
+.frame .tl{top:0;left:0;border-right:0;border-bottom:0}
+.frame .tr{top:0;right:0;border-left:0;border-bottom:0}
+.frame .bl{bottom:0;left:0;border-right:0;border-top:0}
+.frame .br{bottom:0;right:0;border-left:0;border-top:0}
+.reading{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:2rem}
+h1{font:400 clamp(4rem,14.5vw,12.5rem)/.9 var(--display);letter-spacing:-.03em;margin:0 0 1.75rem;overflow-wrap:anywhere}
+.tagline{font-size:clamp(1.1rem,2.2vw,1.45rem);color:var(--muted);max-width:30ch;margin:0 0 2.25rem;line-height:1.45}
+.btn{display:inline-block;background:var(--gold);color:#fff8ee;font:600 1rem var(--body);padding:.95rem 1.7rem;border:0;border-radius:2px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#8f3d20}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line);margin-left:.5rem}
+.btn.ghost:hover{border-color:var(--gold);background:none}
+
+/* sections */
+section{padding:7rem 0}
+h2{font:400 clamp(2.4rem,6vw,4rem)/1 var(--display);letter-spacing:-.02em;margin:0 0 1.5rem}
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:start}
+.portrait{aspect-ratio:4/5;border-radius:2px;background:radial-gradient(ellipse at 35% 30%,#ecd2b6,#c98a63 75%);border:1px solid var(--line);display:flex;align-items:flex-end;padding:1rem}
+.portrait span{font-size:.85rem;color:var(--text)}
+.about p{color:var(--muted);margin:0 0 1.25rem;max-width:58ch}
+.about .lead{color:var(--text);font:400 clamp(1.5rem,3vw,2rem)/1.3 var(--display)}
+.services{list-style:none;margin:2.25rem 0 0;padding:0;border-top:1px solid var(--line)}
+.services li{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.services span:last-child{color:var(--muted);font-size:.95rem;text-align:right}
+
+/* gallery */
+.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.gallery-head p{margin:0 0 1rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:.75rem}
+.ph{position:relative;overflow:hidden;background:linear-gradient(var(--a,160deg),var(--c1),var(--c2));display:flex;align-items:flex-end;padding:.9rem;border-radius:2px}
+.ph::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,70%) var(--y,30%),rgba(255,255,255,.12),transparent 45%)}
+.ph span{position:relative;font-size:.85rem;font-weight:500;color:var(--cream);background:rgba(46,29,21,.72);padding:.25rem .65rem;border-radius:2px}
+.wide{grid-column:span 2}.tall{grid-row:span 2}.big{grid-column:span 2;grid-row:span 2}
+.g1{background:var(--sunset) center 40%/cover}.g2{--c1:#9aa886;--c2:#566448;--x:30%;--y:25%}
+.g3{--c1:#cf7f5a;--c2:#80391f;--a:200deg}.g4{--c1:#dcbd90;--c2:#a97b4d}
+.g5{--c1:#b78f5c;--c2:#6b4a2c;--x:60%;--y:70%}.g6{--c1:#ad573b;--c2:#5b2a1a}
+.g7{--c1:#d3ad8e;--c2:#8d5c42;--a:120deg}.g8{--c1:#a38a6a;--c2:#5a4733}
+.ph.photo::before{display:none}
+.g2{background:url("images/street.jpg") center 25%/cover}
+.g3{background:url("images/fence.jpg") center 30%/cover}
+.g4{background:url("images/flowers.jpg") 62% 96%/270% auto no-repeat}
+.g5{background:url("images/flowers.jpg") center 60%/cover}
+.g6{background:url("images/river.jpg") center 62%/cover}
+.g7{background:url("images/cafe.jpg") center 25%/cover}
+.g8{background:url("images/grass.jpg") center 72%/cover}
+.portrait{background:url("images/forest.jpg") center 20%/cover}
+
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);margin:2.5rem 0 0;border-top:1px solid var(--line)}
+.quote{margin:0;padding:2.25rem 2rem 0 0}
+.quote+.quote{padding-left:2rem;border-left:1px solid var(--line)}
+.quote blockquote{margin:0 0 1.5rem;font:400 clamp(1.25rem,2vw,1.45rem)/1.4 var(--display)}
+.quote blockquote::before{content:"“";display:block;font-size:3.5rem;line-height:.6;height:1.6rem;color:var(--gold)}
+.quote figcaption{font-size:.9rem;color:var(--muted);line-height:1.5}
+.quote figcaption b{display:block;color:var(--text);font-weight:600}
+@media (max-width:900px){
+  .quotes{grid-template-columns:1fr}
+  .quote,.quote+.quote{padding:2rem 0 0;border-left:0}
+  .quote+.quote{margin-top:2rem;border-top:1px solid var(--line)}
+}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:4.5rem;align-items:start}
+.contact p{color:var(--muted);max-width:38ch}
+form{display:grid;gap:1.2rem}
+label{display:grid;gap:.4rem;font-size:.9rem;font-weight:500;color:var(--muted)}
+input,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:.9rem 1rem;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:150px;resize:vertical}
+form .btn{justify-self:start}
+
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+
+/* responsive */
+@media (max-width:900px){
+  .about .wrap,.contact .wrap{grid-template-columns:1fr;gap:2.5rem}
+  .portrait{max-width:420px}
+  .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  section{padding:5rem 0}
+}
+@media (max-width:700px){
+  .hero{min-height:120svh;background:linear-gradient(180deg,rgba(20,8,3,.35),rgba(20,8,3,0) 40%),linear-gradient(#3a1708 calc(100% - 150vw),rgba(58,23,8,0) calc(100% - 150vw + 6rem)),var(--sunset) center bottom/100% auto no-repeat,#3a1708}
+}
+@media (max-width:560px){
+  nav ul{gap:1.1rem}
+  .btn.ghost{margin:.6rem 0 0}
+  .reading span:last-child{display:none}
+  .services li{flex-direction:column;gap:.1rem}
+  .services span:last-child{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top">Aesthetica</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="frame">
+        <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+        <div class="reading"><span>Freelance photographer</span><span>Available for bookings</span></div>
+        <h1>Aesthetica</h1>
+        <p class="tagline">Honest light, quiet moments, pictures worth keeping.</p>
+        <a class="btn" href="#work">View the work</a>
+        <a class="btn ghost" href="#contact">Book a shoot</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="portrait" role="img" aria-label="Portrait of the photographer"></div>
+      <div>
+        <h2>About</h2>
+        <p class="lead">I photograph people and places the way they feel, not the way they pose.</p>
+        <p>I’m a freelance photographer working with natural light and very little direction. Most sessions begin with a walk and a conversation, and the camera comes out once everyone has relaxed.</p>
+        <p>You get a small set of carefully edited images, delivered in a private online gallery within two weeks.</p>
+        <ul class="services">
+          <li><span>Portraits</span><span>Individuals and couples</span></li>
+          <li><span>Events</span><span>Weddings and gatherings</span></li>
+          <li><span>Editorial</span><span>Brands, products, places</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="gallery-head">
+        <h2>Selected work</h2>
+        <p>Portraits, places and light.</p>
+      </div>
+      <div class="grid">
+        <div class="ph photo g1 big"><span>Golden hour</span></div>
+        <div class="ph photo g2"><span>Street</span></div>
+        <div class="ph photo g3 tall"><span>Portrait</span></div>
+        <div class="ph photo g4"><span>Detail</span></div>
+        <div class="ph photo g5 wide"><span>Landscape</span></div>
+        <div class="ph photo g6"><span>Travel</span></div>
+        <div class="ph photo g7 tall"><span>Editorial</span></div>
+        <div class="ph photo g8 wide"><span>Evening light</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="wrap">
+      <h2>Kind words</h2>
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote>I forgot the camera was there. The photos look exactly like how that day felt.</blockquote>
+          <figcaption><b>Meera &amp; Arjun</b>Wedding, Jaipur</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>Calm, quick and easy to work with. We had our brand images two weeks early.</blockquote>
+          <figcaption><b>Priya Nair</b>Founder, Clay &amp; Cotton</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>Our family portraits are the first ones we’ve ever wanted to frame.</blockquote>
+          <figcaption><b>The Kapoor family</b>Portrait session</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Book a shoot</h2>
+        <p>Tell me what you have in mind, the date, and the place. I’ll reply within two working days.</p>
+      </div>
+      <form action="mailto:hello@aesthetica.example" method="post" enctype="text/plain">
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aesthetica</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+</body>
+</html>
